@@ -1,0 +1,325 @@
+{
+  "get_server_metrics": {
+    "description": "get server metrics",
+    "parameters": {
+      "properties": {
+        "server_id": {
+          "description": "Server id such as srv-001",
+          "title": "Server Id",
+          "type": "string"
+        },
+        "window": {
+          "default": 12,
+          "description": "Number of most recent 5-minute readings",
+          "maximum": 288,
+          "minimum": 1,
+          "title": "Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "server_id"
+      ],
+      "title": "GetServerMetricsArgs",
+      "type": "object"
+    },
+    "examples": [
+      {
+        "prompt": "Show me the last hour of metrics for srv-004",
+        "expected_tool_call": {
+          "name": "get_server_metrics",
+          "arguments": {
+            "server_id": "srv-004",
+            "window": 12
+          }
+        }
+      },
+      {
+        "prompt": "What has srv-020 looked like over the last 30 minutes?",
+        "expected_tool_call": {
+          "name": "get_server_metrics",
+          "arguments": {
+            "server_id": "srv-020",
+            "window": 6
+          }
+        }
+      },
+      {
+        "prompt": "Pull yesterday's readings for srv-011",
+        "expected_tool_call": {
+          "name": "get_server_metrics",
+          "arguments": {
+            "server_id": "srv-011",
+            "window": 288
+          }
+        }
+      }
+    ]
+  },
+  "search_runbook": {
+    "description": "search runbook",
+    "parameters": {
+      "properties": {
+        "query": {
+          "description": "Plain-language description of the problem",
+          "maxLength": 300,
+          "minLength": 3,
+          "title": "Query",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "title": "SearchRunbookArgs",
+      "type": "object"
+    },
+    "examples": [
+      {
+        "prompt": "How do I fix a server with a memory leak?",
+        "expected_tool_call": {
+          "name": "search_runbook",
+          "arguments": {
+            "query": "memory leak steadily growing heap"
+          }
+        }
+      },
+      {
+        "prompt": "What do we do when disk is nearly full?",
+        "expected_tool_call": {
+          "name": "search_runbook",
+          "arguments": {
+            "query": "disk almost full log growth"
+          }
+        }
+      },
+      {
+        "prompt": "Traffic is spiking from unknown IPs",
+        "expected_tool_call": {
+          "name": "search_runbook",
+          "arguments": {
+            "query": "network traffic surge DDoS"
+          }
+        }
+      }
+    ]
+  },
+  "send_alert": {
+    "description": "send alert",
+    "parameters": {
+      "properties": {
+        "channel": {
+          "default": "oncall",
+          "enum": [
+            "oncall",
+            "email",
+            "slack"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "severity",
+        "message"
+      ],
+      "title": "SendAlertArgs",
+      "type": "object"
+    },
+    "examples": [
+      {
+        "prompt": "Page on-call: srv-001 CPU is critical",
+        "expected_tool_call": {
+          "name": "send_alert",
+          "arguments": {
+            "channel": "oncall",
+            "severity": "critical",
+            "message": "srv-001 CPU at 97%"
+          }
+        }
+      },
+      {
+        "prompt": "Email a low-severity note about srv-008",
+        "expected_tool_call": {
+          "name": "send_alert",
+          "arguments": {
+            "channel": "email",
+            "severity": "low",
+            "message": "srv-008 minor latency drift"
+          }
+        }
+      },
+      {
+        "prompt": "Slack the team about srv-012 memory",
+        "expected_tool_call": {
+          "name": "send_alert",
+          "arguments": {
+            "channel": "slack",
+            "severity": "high",
+            "message": "srv-012 memory leak suspected"
+          }
+        }
+      }
+    ]
+  },
+  "scale_servers": {
+    "description": "SIMULATED scaling: updates a local JSON state. Refuses without approval.",
+    "parameters": {
+      "properties": {
+        "customer_id": {
+          "description": "Customer id such as cust-01",
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "delta": {
+          "description": "Servers to add (positive) or remove (negative); max 2",
+          "maximum": 2,
+          "minimum": -2,
+          "title": "Delta",
+          "type": "integer"
+        },
+        "reason": {
+          "maxLength": 300,
+          "title": "Reason",
+          "type": "string"
+        },
+        "approved": {
+          "default": false,
+          "description": "Must be true: set only by a human approval",
+          "title": "Approved",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "customer_id",
+        "delta",
+        "reason"
+      ],
+      "title": "ScaleServersArgs",
+      "type": "object"
+    },
+    "examples": [
+      {
+        "prompt": "Add one server for cust-01, I approve",
+        "expected_tool_call": {
+          "name": "scale_servers",
+          "arguments": {
+            "customer_id": "cust-01",
+            "delta": 1,
+            "reason": "CPU saturation",
+            "approved": true
+          }
+        }
+      },
+      {
+        "prompt": "Propose adding two servers for cust-03",
+        "expected_tool_call": {
+          "name": "scale_servers",
+          "arguments": {
+            "customer_id": "cust-03",
+            "delta": 2,
+            "reason": "traffic surge",
+            "approved": false
+          }
+        }
+      },
+      {
+        "prompt": "Remove one idle server from cust-02, approved",
+        "expected_tool_call": {
+          "name": "scale_servers",
+          "arguments": {
+            "customer_id": "cust-02",
+            "delta": -1,
+            "reason": "over-provisioned",
+            "approved": true
+          }
+        }
+      }
+    ]
+  },
+  "create_ticket": {
+    "description": "create ticket",
+    "parameters": {
+      "properties": {
+        "title": {
+          "maxLength": 120,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 1000,
+          "title": "Description",
+          "type": "string"
+        },
+        "priority": {
+          "default": "P3",
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "title": "Priority",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "title": "CreateTicketArgs",
+      "type": "object"
+    },
+    "examples": [
+      {
+        "prompt": "Open a ticket for the leak on srv-012",
+        "expected_tool_call": {
+          "name": "create_ticket",
+          "arguments": {
+            "title": "Memory leak on srv-012",
+            "description": "Heap grows steadily",
+            "priority": "P2"
+          }
+        }
+      },
+      {
+        "prompt": "Ticket the disk growth on srv-030",
+        "expected_tool_call": {
+          "name": "create_ticket",
+          "arguments": {
+            "title": "Disk filling on srv-030",
+            "description": "Logs growing fast",
+            "priority": "P3"
+          }
+        }
+      },
+      {
+        "prompt": "Low priority ticket for latency drift",
+        "expected_tool_call": {
+          "name": "create_ticket",
+          "arguments": {
+            "title": "Latency drift srv-008",
+            "description": "Slight upward trend",
+            "priority": "P4"
+          }
+        }
+      }
+    ]
+  }
+}

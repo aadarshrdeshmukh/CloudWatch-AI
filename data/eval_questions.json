@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "question": "Our server's CPU has been pinned above 90% for a quarter hour but traffic hasn't changed. What should I do?",
+    "expected_source": "high_cpu_runaway_process.md"
+  },
+  {
+    "id": 2,
+    "question": "Heap memory keeps growing after every garbage collection until the Java service dies. How do I handle it?",
+    "expected_source": "jvm_memory_leak.md"
+  },
+  {
+    "id": 3,
+    "question": "The volume is almost full and writes are failing with no space left on device. Where do I look first?",
+    "expected_source": "disk_full_log_growth.md"
+  },
+  {
+    "id": 4,
+    "question": "Throughput suddenly jumped to many times normal from a handful of sources. Is this an attack and how do I respond?",
+    "expected_source": "network_saturation_ddos.md"
+  },
+  {
+    "id": 5,
+    "question": "App servers look idle but response time is high and database lock waits are rising. What is the likely cause and fix?",
+    "expected_source": "slow_database_queries.md"
+  },
+  {
+    "id": 6,
+    "question": "Errors started right after we shipped a release, but old-version servers are fine. What is the procedure?",
+    "expected_source": "failed_deployment_rollback.md"
+  },
+  {
+    "id": 7,
+    "question": "The fleet keeps flapping between adding and removing instances. How do I stabilise it?",
+    "expected_source": "autoscaling_misconfiguration.md"
+  },
+  {
+    "id": 8,
+    "question": "One host is slow although our workload hasn't changed and CPU steal time is high. What now?",
+    "expected_source": "noisy_neighbour_contention.md"
+  },
+  {
+    "id": 9,
+    "question": "Clients suddenly get handshake errors saying the certificate has expired. How do we fix it?",
+    "expected_source": "tls_certificate_expiry.md"
+  },
+  {
+    "id": 10,
+    "question": "Targets are being marked unhealthy and removed, and we see intermittent 502 errors. What should we check?",
+    "expected_source": "load_balancer_health_check_failure.md"
+  },
+  {
+    "id": 11,
+    "question": "Requests hang waiting for a database connection although app CPU is low. How do we resolve it?",
+    "expected_source": "connection_pool_exhaustion.md"
+  },
+  {
+    "id": 12,
+    "question": "Services log unknown host errors intermittently while IP connectivity works. What is the runbook?",
+    "expected_source": "dns_resolution_failure.md"
+  },
+  {
+    "id": 13,
+    "question": "Processes vanish without a clean shutdown and the kernel log mentions killed process. What do we do?",
+    "expected_source": "linux_oom_killer.md"
+  },
+  {
+    "id": 14,
+    "question": "Who owns the response when a TLS certificate expires?",
+    "expected_source": "tls_certificate_expiry.md"
+  },
+  {
+    "id": 15,
+    "question": "How do I roll back safely if raising the connection pool size overloads the database?",
+    "expected_source": "connection_pool_exhaustion.md"
+  }
+]
