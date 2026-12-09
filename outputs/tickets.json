@@ -1,0 +1,9 @@
+[
+  {
+    "id": "TKT-0001",
+    "title": "Runaway process or sudden traffic surge on srv-025",
+    "description": "CPU utilization on srv-025 spiked to 90.64% with a deviation of 15.59, while other metrics remain within normal ranges. Action: Investigate top CPU-consuming processes, review recent traffic patterns, and scale resources if necessary.",
+    "priority": "P2",
+    "created": "2026-12-10T01:34:02"
+  }
+]

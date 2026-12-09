@@ -1,0 +1,5 @@
+{"ts": "2026-12-06T14:56:35", "server_id": "srv-025", "event_id": "evt-b3cc272b72", "status": "awaiting_approval", "action": "scale_up"}
+{"ts": "2026-12-06T14:56:46", "server_id": "srv-025", "event_id": "evt-b3cc272b72", "status": "done", "action": "scale_up"}
+{"ts": "2026-12-10T01:08:05", "server_id": "srv-025", "event_id": "evt-b3cc272b72", "status": "awaiting_approval", "action": "scale_up"}
+{"ts": "2026-12-10T01:09:05", "server_id": "srv-025", "event_id": "evt-b3cc272b72", "status": "awaiting_approval", "action": "scale_up"}
+{"ts": "2026-12-10T01:34:02", "server_id": "srv-025", "event_id": "evt-b3cc272b72", "status": "done", "action": "ticket"}

@@ -1,0 +1,9 @@
+temperature,top_p,distinct_outputs_of_3,avg_words,sample,mode,note
+0.0,0.5,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+0.0,0.95,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+0.4,0.5,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+0.4,0.95,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+0.8,0.5,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+0.8,0.95,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+1.2,0.5,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"
+1.2,0.95,1,2.0,[mock] ok,mock,"MOCK: outputs are canned, so variability is not real"

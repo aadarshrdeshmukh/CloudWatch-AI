@@ -1,4 +1,4 @@
-"""CloudWatch AI Copilot — Dark NOC Command Center."""
+"""CloudWatch AI Copilot — Bold Black & Cream Operations Center."""
 from __future__ import annotations
 
 import sys
@@ -23,86 +23,103 @@ from safety.guardrails import demo_injected_log
 OUT = config.OUT_DIR
 st.set_page_config(page_title="CloudWatch NOC | Operations Center", layout="wide", initial_sidebar_state="collapsed")
 
-# --- Industrial Telemetry / Mission-Control CSS ---
+# --- Bold Black & Cream Editorial / Command-Center CSS ---
 st.markdown(
     """
     <style>
     .stApp {
-        background-color: #0e1116;
-        color: #e6edf3;
+        background-color: #f5efe6;
+        color: #0a0a0a;
     }
     header[data-testid="stHeader"] {
-        background-color: #0e1116;
+        background-color: #f5efe6;
     }
     .noc-topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 14px 20px;
-        background: #161b22;
-        border: 1px solid #2a323d;
-        border-left: 4px solid #f59e0b;
-        border-radius: 6px;
-        margin-bottom: 14px;
+        padding: 16px 22px;
+        background: #ebe3d5;
+        border: 1px solid #d4cab8;
+        border-left: 5px solid #0a0a0a;
+        border-radius: 4px;
+        margin-bottom: 16px;
     }
     .noc-title {
-        font-size: 1.15rem;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        color: #f0f6fc;
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #0a0a0a;
         margin: 0;
     }
     .noc-sub {
-        font-size: 0.8rem;
-        color: #8b949e;
-        margin: 2px 0 0 0;
+        font-size: 0.82rem;
+        color: #575047;
+        margin: 3px 0 0 0;
     }
     .pill {
         display: inline-block;
-        padding: 3px 10px;
-        border-radius: 4px;
+        padding: 4px 11px;
+        border-radius: 3px;
         font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
+        font-weight: 800;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
     }
-    .pill-live { background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border: 1px solid #14b8a6; }
-    .pill-demo { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid #d97706; }
-    .pill-crit { background: rgba(244, 63, 94, 0.16); color: #fb7185; border: 1px solid #e11d48; }
-    .pill-ok   { background: rgba(45, 212, 191, 0.14); color: #2dd4bf; border: 1px solid #14b8a6; }
+    .pill-live { background: #0a0a0a; color: #f5efe6; border: 1px solid #0a0a0a; }
+    .pill-demo { background: rgba(180, 118, 22, 0.14); color: #8a5600; border: 1px solid #b47616; }
+    .pill-crit { background: rgba(196, 48, 48, 0.14); color: #a61e1e; border: 1px solid #c43030; }
+    .pill-ok   { background: #0a0a0a; color: #f5efe6; border: 1px solid #0a0a0a; }
     .noc-card {
-        background: #161b22;
-        border: 1px solid #2a323d;
-        border-top: 2px solid #2a323d;
-        border-radius: 6px;
-        padding: 14px 16px;
+        background: #ebe3d5;
+        border: 1px solid #d4cab8;
+        border-top: 3px solid #0a0a0a;
+        border-radius: 4px;
+        padding: 15px 17px;
         margin-bottom: 12px;
     }
-    .noc-card-teal { border-top-color: #2dd4bf; }
-    .noc-card-amber { border-top-color: #f59e0b; }
-    .noc-card-crimson { border-top-color: #f43f5e; }
-    .noc-card-slate { border-top-color: #64748b; }
+    .noc-card-teal { border-top-color: #0a0a0a; }
+    .noc-card-amber { border-top-color: #b47616; }
+    .noc-card-crimson { border-top-color: #c43030; }
+    .noc-card-slate { border-top-color: #575047; }
     .noc-card-title {
         font-size: 0.74rem;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: #8b949e;
+        letter-spacing: 0.09em;
+        color: #575047;
         margin-bottom: 6px;
     }
     .noc-card-val {
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #f0f6fc;
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: #0a0a0a;
         font-variant-numeric: tabular-nums;
     }
     .noc-card-sub {
         font-size: 0.78rem;
-        color: #6e7681;
-        margin-top: 2px;
+        color: #6b6358;
+        margin-top: 3px;
     }
     div[data-testid="stTabs"] button {
-        font-weight: 600;
+        font-weight: 700;
         font-size: 0.88rem;
+        letter-spacing: 0.03em;
+        color: #575047;
+    }
+    div[data-testid="stTabs"] button[aria-selected="true"] {
+        color: #0a0a0a;
+    }
+    button[kind="primary"] {
+        background-color: #0a0a0a !important;
+        color: #f5efe6 !important;
+        border: 1px solid #0a0a0a !important;
+        font-weight: 700 !important;
+    }
+    button[kind="primary"]:hover {
+        background-color: #262320 !important;
+        border-color: #262320 !important;
+        color: #f5efe6 !important;
     }
     </style>
     """,
@@ -199,12 +216,14 @@ with tabs[0]:
         by_type = a.groupby("anomaly_type").size().reset_index(name="count").sort_values("count", ascending=True)
         fig_type = px.bar(
             by_type, x="count", y="anomaly_type", orientation="h",
-            template="plotly_dark", color_discrete_sequence=["#2dd4bf"],
+            template="plotly_white", color_discrete_sequence=["#0a0a0a"],
         )
         fig_type.update_layout(
             height=300, margin=dict(l=10, r=10, t=10, b=10),
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            xaxis_title="Incidents", yaxis_title="",
+            font=dict(color="#0a0a0a"),
+            xaxis=dict(title="Incidents", gridcolor="#dfd6c7"),
+            yaxis=dict(title="", gridcolor="#dfd6c7"),
         )
         st.plotly_chart(fig_type, use_container_width=True)
 
@@ -213,12 +232,14 @@ with tabs[0]:
         by_cust = a.groupby("customer_id").size().reset_index(name="count").sort_values("count", ascending=True)
         fig_cust = px.bar(
             by_cust, x="count", y="customer_id", orientation="h",
-            template="plotly_dark", color_discrete_sequence=["#f59e0b"],
+            template="plotly_white", color_discrete_sequence=["#575047"],
         )
         fig_cust.update_layout(
             height=300, margin=dict(l=10, r=10, t=10, b=10),
             paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-            xaxis_title="Incidents", yaxis_title="",
+            font=dict(color="#0a0a0a"),
+            xaxis=dict(title="Incidents", gridcolor="#dfd6c7"),
+            yaxis=dict(title="", gridcolor="#dfd6c7"),
         )
         st.plotly_chart(fig_cust, use_container_width=True)
 
@@ -240,27 +261,30 @@ with tabs[1]:
     fig = go.Figure()
     fig.add_trace(go.Scatter(
         x=s["timestamp"], y=s[met], mode="lines",
-        name="Normal reading", line=dict(color="#64748b", width=1.2),
+        name="Normal reading", line=dict(color="#7a7165", width=1.3),
     ))
     anom = s[s["is_anomaly"]]
     fig.add_trace(go.Scatter(
         x=anom["timestamp"], y=anom[met], mode="markers",
-        name="Confirmed problem", marker=dict(color="#f8fafc", size=8, symbol="x"),
+        name="Confirmed problem", marker=dict(color="#0a0a0a", size=8, symbol="x"),
     ))
     for key, label, col in [
-        ("statistical", "Threshold alert", "#38bdf8"),
-        ("isolation", "Pattern alert", "#fb923c"),
-        ("autoencoder", "Smart AI alert", "#ef4444"),
+        ("statistical", "Threshold alert", "#575047"),
+        ("isolation", "Pattern alert", "#b47616"),
+        ("autoencoder", "Smart AI alert", "#c43030"),
     ]:
         f = s[s[f"flag_{key}"]]
         fig.add_trace(go.Scatter(
             x=f["timestamp"], y=f[met], mode="markers",
-            name=label, marker=dict(color=col, size=5, opacity=0.75),
+            name=label, marker=dict(color=col, size=5, opacity=0.8),
         ))
     fig.update_layout(
-        template="plotly_dark", height=380,
+        template="plotly_white", height=380,
         margin=dict(l=10, r=10, t=20, b=10),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#0a0a0a"),
+        xaxis=dict(gridcolor="#dfd6c7"),
+        yaxis=dict(gridcolor="#dfd6c7"),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         hovermode="x unified",
     )
@@ -313,19 +337,38 @@ with tabs[2]:
                     f"""
                     <div class="noc-card">
                         <div class="noc-card-title">Incident Brief — {srv_label} {pill_html}</div>
-                        <p style="margin:6px 0 4px 0; color:#8b949e; font-size:0.82rem;">
-                            <strong>Detected:</strong> {when_label} &nbsp;|&nbsp; <strong>Category:</strong> {issue_label}
+                        <p style="margin:6px 0 4px 0; color:#575047; font-size:0.82rem;">
+                            <strong>Detected:</strong> {when_label} &nbsp;|&nbsp; <strong>Category:</strong> {issue_label} &nbsp;|&nbsp; <strong>AI Score:</strong> {float(row.score_autoencoder):.2f}
                         </p>
-                        <p style="margin:8px 0 0 0; color:#f0f6fc; line-height:1.55;">
+                        <p style="margin:8px 0 0 0; color:#0a0a0a; line-height:1.55;">
                             {rep.summary}
+                        </p>
+                        <p style="margin:8px 0 0 0; color:#575047; font-size:0.84rem; line-height:1.5;">
+                            <strong>Impact &amp; Context:</strong> {rep.likely_cause} Recommended immediate focus: {rep.recommended_action}
                         </p>
                     </div>
                     """,
                     unsafe_allow_html=True,
                 )
-                b1, b2 = st.columns(2)
-                b1.info(f"**Why this likely happened:**\n\n{rep.likely_cause}")
-                b2.warning(f"**What you should do next:**\n\n{rep.recommended_action}")
+                st.markdown(
+                    f"""
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch; margin-bottom:12px;">
+                        <div class="noc-card noc-card-slate" style="margin-bottom:0; height:100%;">
+                            <div class="noc-card-title">Why This Likely Happened</div>
+                            <p style="margin:6px 0 0 0; color:#0a0a0a; line-height:1.55;">
+                                {rep.likely_cause}
+                            </p>
+                        </div>
+                        <div class="noc-card noc-card-amber" style="margin-bottom:0; height:100%;">
+                            <div class="noc-card-title">What You Should Do Next</div>
+                            <p style="margin:6px 0 0 0; color:#0a0a0a; line-height:1.55;">
+                                {rep.recommended_action}
+                            </p>
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
                 ans = get_bot().ask(f"{rep.likely_cause}. {rep.recommended_action}")
                 st.markdown("**Step-by-Step Runbook Guidance**")
@@ -335,7 +378,17 @@ with tabs[2]:
             except RuntimeError as exc:
                 st.warning(f"Live AI request failed ({exc}). Check `GROQ_MODEL` / `GROQ_API_KEY` in `.env`.")
         else:
-            st.info("Select an alert on the left and click **Analyze Incident** to view the plain-English brief and runbook steps.")
+            st.markdown(
+                """
+                <div class="noc-card noc-card-slate">
+                    <div class="noc-card-title">Ready for Triage</div>
+                    <p style="margin:6px 0 0 0; color:#575047; line-height:1.55;">
+                        Select an alert on the left and click <strong>Analyze Incident</strong> to view the plain-English brief and runbook steps.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 # --- TAB 3: Automated Fixer ---
 with tabs[3]:
@@ -362,7 +415,17 @@ with tabs[3]:
             else:
                 st.info(f"Status: {status}")
         else:
-            st.info("Pick a scenario on the left and click **Run Scenario** to watch the automated fixer step through diagnosis and approval.")
+            st.markdown(
+                """
+                <div class="noc-card noc-card-slate">
+                    <div class="noc-card-title">Ready for Simulation</div>
+                    <p style="margin:6px 0 0 0; color:#575047; line-height:1.55;">
+                        Pick a scenario on the left and click <strong>Run Scenario</strong> to watch the automated fixer step through diagnosis and approval.
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
 # --- TAB 4: Accuracy & Benchmarks ---
 with tabs[4]:
@@ -393,7 +456,27 @@ with tabs[5]:
         else:
             st.info("Security check completed.")
         with st.expander("Technical details"):
-            st.json(res)
+            flags = res.get("flags") or []
+            flags_html = "".join(f"<li><code>{f}</code></li>" for f in flags) or "<li>None</li>"
+            status_label = "Blocked" if res.get("blocked") else "Allowed"
+            st.markdown(
+                f"""
+                <div class="noc-card" style="margin-bottom:0;">
+                    <div class="noc-card-title">Security Filter Inspection — {status_label}</div>
+                    <p style="margin:6px 0 4px 0; color:#575047; font-size:0.84rem;">
+                        <strong>Input:</strong> {res.get("input", "")}
+                    </p>
+                    <p style="margin:4px 0 6px 0; color:#575047; font-size:0.84rem;">
+                        <strong>Sanitized Output:</strong> <code>{res.get("sanitized", "")}</code>
+                    </p>
+                    <div style="color:#0a0a0a; font-size:0.84rem;">
+                        <strong>Matched Rules ({len(flags)}):</strong>
+                        <ul style="margin:4px 0 0 18px; padding:0;">{flags_html}</ul>
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
     calls = observability.read_calls()
     if calls:

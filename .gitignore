@@ -36,8 +36,7 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Project outputs & local data artifacts
-outputs/
+# Project outputs & local data artifacts (tracked for Streamlit Cloud deployment)
 
 # OS / IDE
 .DS_Store

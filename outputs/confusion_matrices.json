@@ -1,0 +1,20 @@
+{
+  "Statistical Thresholds": {
+    "tn": 127008,
+    "fp": 92,
+    "fn": 582,
+    "tp": 1918
+  },
+  "Isolation Forest": {
+    "tn": 126798,
+    "fp": 302,
+    "fn": 1591,
+    "tp": 909
+  },
+  "Autoencoder": {
+    "tn": 126951,
+    "fp": 149,
+    "fn": 540,
+    "tp": 1960
+  }
+}
