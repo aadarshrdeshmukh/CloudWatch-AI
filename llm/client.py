@@ -91,7 +91,8 @@ class GroqClient:
             res = LLMResult(text, (time.perf_counter() - start) * 1000, len(system + user) // 4, len(text) // 4, "mock", "mock")
             observability.log_call(component, "mock", "mock", res.latency_ms, res.input_tokens, res.output_tokens, True, flags)
             return res
-        kwargs: dict[str, Any] = dict(model=self.model, temperature=temperature, top_p=top_p, max_tokens=max_tokens,
+        effective_max_tokens = max(max_tokens, 2048) if any(m in self.model.lower() for m in ("gpt-oss", "qwen3")) else max_tokens
+        kwargs: dict[str, Any] = dict(model=self.model, temperature=temperature, top_p=top_p, max_tokens=effective_max_tokens,
                                       messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
@@ -105,8 +106,12 @@ class GroqClient:
                                 "live", self.model)
                 observability.log_call(component, self.model, "live", res.latency_ms, res.input_tokens, res.output_tokens, True, flags)
                 return res
-            except Exception as exc:  # network, rate limit, 5xx
+            except Exception as exc:  # network, rate limit, 5xx, or json_validate_failed
                 last_exc = exc
+                if "response_format" in kwargs and "json_validate_failed" in str(exc):
+                    log.warning("Groq json_validate_failed; retrying without response_format")
+                    kwargs.pop("response_format", None)
+                    continue
                 if not _retryable(exc) or attempt == self.max_retries - 1:
                     break
                 delay = 2 ** attempt

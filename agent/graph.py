@@ -81,9 +81,9 @@ def decide(state: AgentState) -> AgentState:
     ev, rep = state["event"], state["report"]
     fallback = rule_decision(ev, rep)
     user = json.dumps({"report": rep, "runbook_top": state["runbook"][:1], "deviations": ev["deviations"]})
-    res = get_client().generate(prompts.DECIDE_SYSTEM, user, temperature=0.0, max_tokens=150, json_mode=True,
-                                component="agent_decide", task="decide", context={"fallback": fallback})
     try:
+        res = get_client().generate(prompts.DECIDE_SYSTEM, user, temperature=0.0, max_tokens=300, json_mode=True,
+                                    component="agent_decide", task="decide", context={"fallback": fallback})
         d = json.loads(re.search(r"\{.*\}", res.text, re.S).group(0))
         assert d["action"] in ACTIONS
     except Exception:  # noqa: BLE001
